@@ -1,0 +1,12 @@
+## Ontwerp onderdelen:
+- **Kaart**
+  - eigenschappen: waarde (2 t/m 14 waarbij 11=Boer 12=Vrouw  13=Heer en 14=Aas) kleur (Harten, Ruiten, Klaveren, Schoppen)
+  - functies: naam van de kaart bepalen en leesbaar laten zien bijvoorbeeld 7 van harten of aas van harten
+
+- **Deck**
+  - eigenschappen: lijst met 52 kaarten
+  - functies: 52 kaarten maken, schudden, kaart trekken, checken of het deck leeg is
+
+- **Speler**
+  - eigenschappen: naam, score (begint bij 0)
+  - functies: score +1 bij goede gok score weer op 0 zetten bij een nieuw spel
