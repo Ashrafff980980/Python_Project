@@ -1,4 +1,4 @@
-class kaart:
+class Kaart:
     def __init__(self,waarde,kleur):
         self.waarde = waarde
         self.kleur = kleur
@@ -10,5 +10,5 @@ class kaart:
         namen={11:"boer",12:"vrouw",13:"heer",14:"Aas"}
         return namen.get(waarde,str(waarde))
 
-kaart1=kaart(14,"Aas van harten")
+kaart1=Kaart(14,"harten")
 print(kaart1)
