@@ -10,3 +10,4 @@ stapel.schudden()
 kaart1=stapel.kaarten.pop()
 print("eerste kaart:",kaart1)
 
+gok=input("Hoger of lager?")
