@@ -10,5 +10,3 @@ class Kaart:
         namen={11:"boer",12:"vrouw",13:"heer",14:"Aas"}
         return namen.get(waarde,str(waarde))
 
-kaart1=Kaart(14,"harten")
-print(kaart1)

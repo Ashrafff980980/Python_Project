@@ -13,8 +13,12 @@ class deck:
             self.kaarten.append(Kaart(waarde, kleur))
  def schudden(self):
     random.shuffle(self.kaarten)
-stapel=deck()
-stapel.schudden()
-for kaart in stapel.kaarten:
-    print(kaart)
-print("aantal kaarten:",len(stapel.kaarten))
+# stapel=deck()
+# stapel.schudden()
+#
+# kaart1=stapel.kaarten.pop()
+# print("eerste kaart:",kaart1)
+#
+# for kaart in stapel.kaarten:
+#     print(kaart)
+# print("aantal kaarten:",len(stapel.kaarten))
