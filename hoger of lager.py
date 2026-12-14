@@ -44,6 +44,7 @@ while len(stapel.kaarten)>0:
 
 if heel_deck:
     print("goedzo je hebt gewonnen je hebt heel deck uitgespeelt")
+
 else:
     print("game over")
 p1.toon_score()
