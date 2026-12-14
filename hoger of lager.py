@@ -31,6 +31,7 @@ while len(stapel.kaarten)>0:
     if goed:
         print("goed gedaan je hebt het goed gegokt")
         p1.punt_erbij()
+        p1.toon_score()
         kaart1=kaart2
     elif kaart2.waarde == kaart1.waarde:
         print("Oh is gelijk")
