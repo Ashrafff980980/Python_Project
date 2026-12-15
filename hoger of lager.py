@@ -2,49 +2,56 @@ from speler import speler
 from deck import deck
 
 naam=input("Wat is jou naam:")
-p1=speler(naam)
 
-stapel=deck()
-stapel.schudden()
+while True:
+    p1=speler(naam)
 
-kaart1=stapel.kaarten.pop()
-heel_deck=True
+    stapel=deck()
+    stapel.schudden()
 
-while len(stapel.kaarten)>0:
-    print("De huidige kaart is:",kaart1)
+    kaart1=stapel.kaarten.pop()
+    heel_deck=True
 
-    gok=input("Hoger of Lager?(H/L/G)").strip().lower()
+    while len(stapel.kaarten)>0:
+        print("De huidige kaart is:",kaart1)
 
-    kaart2=stapel.kaarten.pop()
-    print("De volgende kaart is:",kaart2)
+        gok=input("Hoger of Lager?(H/L/G)").strip().lower()
 
-    goed=False
-    if gok=="h":
-        if kaart2.waarde > kaart1.waarde:
-            goed=True
-    elif gok=="l":
-        if kaart2.waarde < kaart1.waarde:
-            goed=True
-    elif gok=="g":
-        if kaart2.waarde==kaart1.waarde:
-            goed=True
-    if goed:
-        print("goed gedaan je hebt het goed gegokt")
-        p1.punt_erbij()
-        p1.toon_score()
-        kaart1=kaart2
-    elif kaart2.waarde == kaart1.waarde:
-        print("Oh is gelijk")
-        heel_deck=False
-        break
+        kaart2=stapel.kaarten.pop()
+        print("De volgende kaart is:",kaart2)
+
+        goed=False
+        if gok=="h":
+            if kaart2.waarde > kaart1.waarde:
+                goed=True
+        elif gok=="l":
+            if kaart2.waarde < kaart1.waarde:
+                goed=True
+        elif gok=="g":
+            if kaart2.waarde==kaart1.waarde:
+                goed=True
+        if goed:
+            print("goed gedaan je hebt het goed gegokt")
+            p1.punt_erbij()
+            p1.toon_score()
+            kaart1=kaart2
+        elif kaart2.waarde == kaart1.waarde:
+            print("Oh is gelijk")
+            heel_deck=False
+            break
+        else:
+            print("AHAAHAHAHAH LOSER je hebt fout!")
+            heel_deck=False
+            break
+
+    if heel_deck:
+        print("goedzo je hebt gewonnen je hebt heel deck uitgespeelt")
     else:
-        print("AHAAHAHAHAH LOSER je hebt fout!")
-        heel_deck=False
+        print("game over")
+    p1.toon_score()
+
+    opnieuw=input(" wil je opnieuw spelen? (ja/nee)").strip().lower()
+    if opnieuw == "ja":
+        print("je hebt ja gekozen dus de game wordt voor jou opnieuw opgestart")
+    else:
         break
-
-if heel_deck:
-    print("goedzo je hebt gewonnen je hebt heel deck uitgespeelt")
-
-else:
-    print("game over")
-p1.toon_score()
