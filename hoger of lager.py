@@ -53,8 +53,11 @@ while True:
     else:
         print("game over")
     p1.toon_score()
-
-    opnieuw=input(" wil je opnieuw spelen? (ja/nee)").strip().lower()
+    while True:
+        opnieuw = input(" wil je opnieuw spelen? (ja/nee)").strip().lower()
+        if opnieuw == "ja" or opnieuw == "nee":
+            break
+        print("je hebt keuze alleen uit ja/nee")
     if opnieuw == "ja":
         print("je hebt ja gekozen dus de game wordt voor jou opnieuw opgestart")
     else:
