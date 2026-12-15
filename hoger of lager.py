@@ -15,7 +15,11 @@ while True:
     while len(stapel.kaarten)>0:
         print("De huidige kaart is:",kaart1)
 
-        gok=input("Hoger of Lager?(H/L/G)").strip().lower()
+        while True:
+            gok=input("Voer een Hoger of Lager?(H/L/G)").strip().lower()
+            if gok == "h" or gok == "l" or gok == "g":
+                break
+            print("je kan alleen maar Hoger/Lager/Gelijk(H/L/G) typen")
 
         kaart2=stapel.kaarten.pop()
         print("De volgende kaart is:",kaart2)
