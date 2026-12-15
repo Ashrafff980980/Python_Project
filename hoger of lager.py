@@ -1,7 +1,9 @@
 from speler import speler
 from deck import deck
 
-naam=input("Wat is jou naam:")
+naam=input("Wat is jou naam: ")
+while naam=="":
+    naam=input("Je moet je naam invullen: ")
 
 while True:
     p1=speler(naam)
@@ -16,10 +18,17 @@ while True:
         print("De huidige kaart is:",kaart1)
 
         while True:
-            gok=input("Voer een Hoger of Lager?(H/L/G)").strip().lower()
-            if gok == "h" or gok == "l" or gok == "g":
+            gok=input("Voer een Hoger of Lager?(H/L/G): ").strip().lower()
+            if gok == "h" or gok== "hoger":
+                gok = "h"
                 break
-            print("je kan alleen maar Hoger/Lager/Gelijk(H/L/G) typen")
+            if gok == "l" or gok == "lager":
+                gok = "l"
+                break
+            if gok == "g" or gok == "gelijk":
+                gok = "g"
+                break
+            print("je kan alleen maar hoger/lager/gelijk(h/l/g) typen")
 
         kaart2=stapel.kaarten.pop()
         print("De volgende kaart is:",kaart2)
