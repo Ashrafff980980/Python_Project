@@ -1,7 +1,8 @@
+from resultaten_my_SQL import sla_resultaat_op, haal_top_5_op
 from speler import speler
 from deck import deck
 
-naam=input("Wat is jou naam: ")
+naam=input("Wat is jou naam: ").strip()
 while naam=="":
     naam=input("Je moet je naam invullen: ")
 
@@ -18,7 +19,7 @@ while True:
         print("De huidige kaart is:",kaart1)
 
         while True:
-            gok=input("Voer een Hoger of Lager?(H/L/G): ").strip().lower()
+            gok=input("Voer een Hoger of Lager of Gelijk?(H/L/G): ").strip().lower()
             if gok == "h" or gok== "hoger":
                 gok = "h"
                 break
@@ -61,7 +62,12 @@ while True:
         print("goedzo je hebt gewonnen je hebt heel deck uitgespeelt")
     else:
         print("game over")
-    p1.toon_score()
+    sla_resultaat_op(p1.naam,p1.score)
+
+    print("\nTop 5 Highscores")
+    for plek, (spelernaam, score) in enumerate(haal_top_5_op(), start=1):
+        print(f"{plek}. {spelernaam}: {score}")
+
     while True:
         opnieuw = input(" wil je opnieuw spelen? (ja/nee)").strip().lower()
         if opnieuw == "ja" or opnieuw == "nee":

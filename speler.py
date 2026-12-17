@@ -7,6 +7,6 @@ class speler:
             self.naam = naam
         self.score = 0
     def punt_erbij(self):
-        self.score +=1
+        self.score +=10
     def toon_score (self):
         print(f"{self.naam} heeft score {self.score} punten (en)")
